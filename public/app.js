@@ -2,7 +2,7 @@
 // and the sources in tools/, then run tools/make_files.py.
 const event = {
   title: "ITEEE Cup IV",
-  start: "2026-12-29T07:00:00Z", // 10:00 in Amman (UTC+3)
+  start: "2026-12-29T07:30:00Z", // 10:30 in Amman (UTC+3)
   end: "2026-12-29T11:00:00Z",   // 14:00 in Amman
   place: "Allouzi Theatre, King Abdullah II School of Information Technology (KASIT), University of Jordan, Amman",
   details: "The fourth ITEEE Cup, organised by the IEEE Computer Society student chapter at the University of Jordan.",
