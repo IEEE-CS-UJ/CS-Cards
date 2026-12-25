@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  # Link previews need a full image address; Netlify provides the site's URL.
+  command = "sed -i \"s|content=\\\"/img/share.jpg\\\"|content=\\\"$URL/img/share.jpg\\\"|\" public/index.html public/ar/index.html public/about/index.html public/ar/about/index.html"
+
+[[headers]]
+  for = "/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"

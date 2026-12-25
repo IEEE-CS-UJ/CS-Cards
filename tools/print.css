@@ -1,0 +1,27 @@
+@page { size: A5 portrait; margin: 0; }
+:root { --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif; }
+:lang(ar) { --serif: "Amiri", "Traditional Arabic", "Times New Roman", serif; }
+* { box-sizing: border-box; margin: 0; }
+html { font-size: 11.5px; }
+body { color: #1a1214; font: 400 1rem/1.75 var(--serif); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body:lang(ar) { font-size: 1.25rem; line-height: 1.8; }
+.card {
+  position: relative;
+  width: 148mm;
+  height: 209.5mm;
+  padding: 10mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.card::before { content: ""; position: absolute; inset: 6mm; border: 1px solid #f8a11a; }
+.card p { text-wrap: balance; }
+.logo { display: block; width: auto; height: 9.5rem; margin: 0 auto 1.75rem; }
+h1 { margin: 1.1rem 0 .9rem; color: #7a0c18; font: 400 3.25rem/1.2 var(--serif); }
+h1:lang(ar) { font-weight: 700; line-height: 1.5; }
+.to { margin-bottom: 1.1rem; color: #7a0c18; font-size: 1.1875em; font-weight: 700; }
+.details { margin: 2.25rem 0; }
+.details p + p { margin-top: 1.1rem; }
+.details strong { font-weight: 700; font-size: 1.1875em; }
+.closing { margin-top: 1.1rem; }

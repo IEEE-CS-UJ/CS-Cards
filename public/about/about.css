@@ -1,0 +1,52 @@
+/* The hall stays put behind the page while the sections scroll over it */
+#hall { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; opacity: 0; transition: opacity 1.2s; }
+#hall.ready { opacity: 1; }
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem max(1rem, (100vw - 72rem) / 2) 1.5rem;
+  background: linear-gradient(rgb(10 1 2 / .85), transparent);
+}
+.bar a { padding: .5rem 0; text-underline-offset: .3em; }
+
+.shot { position: relative; display: flex; align-items: flex-end; padding: 6rem 0 2rem; }
+.panel { width: 100%; padding: 1.5rem 1.25rem; background: rgb(10 1 2 / .88); border-top: 1px solid var(--gold); }
+h1::after { content: none; } /* no passing light on this page's heading */
+.panel h1, .panel h2 {
+  direction: inherit;
+  margin: 0 0 .75rem;
+  color: var(--gold);
+  font: 600 clamp(1.625rem, 6.5vw, 2.5rem)/1.25 var(--text);
+  text-shadow: none;
+  white-space: normal;
+  text-wrap: balance;
+}
+.panel:lang(ar) :is(h1, h2) { line-height: 1.45; }
+.panel .lead { font-size: 1.375rem; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.links .button { flex: 1 1 9rem; padding-inline: .75rem; }
+
+.hall-on .shot { min-height: 100vh; min-height: 100svh; padding-bottom: 0; }
+.hall-on .shot:not(:last-child) .panel { padding-bottom: 4rem; }
+.next { position: absolute; bottom: .5rem; left: calc(50% - 1.5rem); width: 3rem; height: 3rem; border: 0; background: none; cursor: pointer; }
+.next::after { content: ""; position: absolute; inset: .875rem 1rem 1.125rem; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+html:not(.hall-on) .next { display: none; }
+footer { position: relative; background: var(--night); }
+
+@media (pointer: coarse) and (min-height: 30rem) {
+  html.hall-on { scroll-snap-type: y mandatory; }
+  .hall-on .shot { scroll-snap-align: start; scroll-snap-stop: always; }
+  .hall-on footer { scroll-snap-align: end; }
+}
+@media (min-width: 56rem), (orientation: landscape) and (min-width: 40rem) {
+  .shot { align-items: center; padding-inline: max(1.5rem, (100vw - 72rem) / 2); }
+  .hall-on .shot { padding-block: 4rem; }
+  .panel, .hall-on .shot:not(:last-child) .panel { width: min(26rem, 42vw); padding: 2rem; border-top: 0; border-inline-start: 2px solid var(--gold); }
+}
+.teams { margin: .75rem 0 0; padding: 0; list-style: none; font-weight: 600; }
+.teams li { padding: .3rem 0; border-top: 1px solid var(--line); }
